@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>我的游戏人生 · 岛屿档案</title>
+    <!-- 引用 Google Fonts 字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(145deg, #1a1c23 0%, #0f1117 100%);
+    color: #ecedee;
+    padding: 2rem;
+    line-height: 1.4;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* 头部区域样式 */
+.dashboard-header {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    border-radius: 2rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #ffffff, #b9c3db);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #8e9aaf;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+.progress-area {
+    min-width: 240px;
+}
+
+.progress-area span {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    color: #b9c3db;
+}
+
+.progress-bar-bg {
+    background: #2a2e3c;
+    border-radius: 999px;
+    height: 1.5rem;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #4f9e8c, #7fc1b0);
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0f1117;
+}
+
+/* 四维属性卡片网格 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-3px);
+}
+
+.stat-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9aa4bf;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.stat-change {
+    font-size: 0.8rem;
+    color: #6d8f7f;
+}
+
+/* 双栏布局（装备栏+成就） */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.panel {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.panel h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.items-list {
+    list-style: none;
+}
+
+.items-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+}
+
+/* 岛屿独白区域 */
+.quote-section {
+    background: rgba(79, 158, 140, 0.08);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(79, 158, 140, 0.3);
+}
+
+.quote-section h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+#daily-philosophy {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #cbd5e6;
+    margin: 1rem 0;
+    line-height: 1.5;
+}
+
+button {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ecedee;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: #4f9e8c;
+    border-color: #4f9e8c;
+    color: #0f1117;
+}
+
+/* 响应式 */
+@media (max-width: 760px) {
+    body {
+        padding: 1rem;
+    }
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}/* 这里稍后放入第三步的CSS样式 */
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 头部区域：显示玩家昵称、等级、岛屿进度条 -->
+        <header class="dashboard-header">
+            <div>
+                <h1>🎮 玩家 · 你的名字</h1>
+                <p class="subtitle">LV.14 | 目标: 解锁“岛屿生活”</p>
+            </div>
+            <div class="progress-area">
+                <span>🏝️ 岛屿进度</span>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 0.5%;">0.5%</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 网格区域：放置所有核心属性卡片 -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-title">📚 学术力</div>
+                <div class="stat-number">78</div>
+                <div class="stat-change">▲ +3</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">⚡ 执行力</div>
+                <div class="stat-number">68</div>
+                <div class="stat-change">▲ +10</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">💞 共情力</div>
+                <div class="stat-number">85</div>
+                <div class="stat-change">▲ +3</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">🧘 平静值</div>
+                <div class="stat-number">86</div>
+                <div class="stat-change">▲ +2</div>
+            </div>
+        </div>
+
+        <!-- 双栏布局：左侧展示装备列表，右侧展示成就列表 -->
+        <div class="two-columns">
+            <!-- 左侧：装备栏 -->
+            <div class="panel">
+                <h2>🎒 装备栏</h2>
+                <ul class="items-list">
+                    <li>⚡ 今日事今日毕护符</li>
+                    <li>🕯️ 香薰 · 草木味</li>
+                    <li>🔑 宿舍钥匙（安全屋）</li>
+                    <li>📱 手机备忘录（存档点）</li>
+                    <li>🎵 福禄寿歌单</li>
+                    <li>🏅 SPARK国际站银奖</li>
+                    <li>📜 最佳商业计划奖</li>
+                    <li>✍️ 24版商业计划书（死磕到底）</li>
+                    <li>🎙️ 播客《我与我自己》Lv.1</li>
+                    <li>🎭 “宁波港的化身”</li>
+                    <li>🕵️ 谁是卧底·百人策划</li>
+                    <li>💎 德育白金奖</li>
+                </ul>
+            </div>
+            <!-- 右侧：成就列表 -->
+            <div class="panel">
+                <h2>🏆 成就列表</h2>
+                <ul class="items-list">
+                    <li>✅ 今日事今日毕（7/7）</li>
+                    <li>✅ 岛屿时间新手（7/7）</li>
+                    <li>⏳ 播客入门（1/3）</li>
+                    <li>✅ 商业潜质</li>
+                    <li>✅ 国际视野</li>
+                    <li>✅ 死磕到底</li>
+                    <li>✅ 多面手</li>
+                    <li>✅ 德才兼备</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 独白区域：记录你的岛屿时间感悟 -->
+        <div class="quote-section">
+            <h2>🗿 今日岛屿独白</h2>
+            <p id="daily-philosophy">“在时间的长河里，没有‘现在’。” —— 奥古斯丁</p>
+            <button id="refresh-philosophy">📖 换一句</button>
+        </div>
+    </div>
+
+    <script>
+        // 这里稍后放入第四步的JavaScript代码
+    </script>
+</body>
+</html>
